@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import classnames from 'classnames'
 import * as actions from '../../javascript/actions.js'
-import { modes } from '../../javascript/music/scales.js'
 
 const C = 150
 const R = 96
@@ -90,7 +89,7 @@ export default function Nights({ nights, nightIndex, queuedNightIndex, engine })
                 {night.numeral}
               </text>
               <text className="mode" x={C + Math.cos(angle) * (R + 36)} y={C + Math.sin(angle) * (R + 36) + (index === 0 ? -12 : 20)}>
-                {modes[night.mode].title}
+                {night.title}
               </text>
             </g>
           )

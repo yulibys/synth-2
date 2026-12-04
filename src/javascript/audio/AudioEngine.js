@@ -191,6 +191,13 @@ export default class AudioEngine {
     if (!this.ready) return
     this.step = 0
     this.barInNight = 0
+
+    // Каждый запуск начинается с полной громкости и темпа текущей ночи
+    const night = this.getNight()
+    this.bus.gain.cancelScheduledValues(Tone.now())
+    this.bus.gain.setValueAtTime(1, Tone.now())
+    if (night.bpm) queueMicrotask(() => actions.setBpm(night.bpm))
+
     this.transport.start('+0.05')
   }
 
@@ -205,24 +212,49 @@ export default class AudioEngine {
 
   handleBar(time, state) {
     const night = this.getNight(state)
+    const bar = this.getBarSeconds()
 
     if (this.step > 0) {
       this.barInNight += 1
       const queued = state.queuedNightIndex
       const finished = this.barInNight >= night.bars
 
+      // Последняя ночь гаснет за шесть тактов до конца, и сет останавливается сам
+      if (night.final && queued === null) {
+        if (this.barInNight === night.bars - 6) {
+          this.glide(this.bus.gain, 0.001, time, bar * 6, 'soft')
+        }
+        if (finished) {
+          Tone.getDraw().schedule(() => {
+            actions.setPlaying(false)
+            actions.setNightIndex(0)
+          }, time)
+          return
+        }
+      }
+
       // Предупреждаем переход: за такт до смены ночи поднимается шум
-      if (queued === null && this.barInNight === night.bars - 1) {
-        this.playRiser(time, this.getBarSeconds())
+      if (queued === null && !night.final && this.barInNight === night.bars - 1) {
+        this.playRiser(time, bar)
       }
 
       if (queued !== null || finished) {
         const next = queued ?? (this.nightIndex + 1) % state.nights.length
+        const nextNight = this.getNight(state, next)
         this.nightIndex = next
         this.barInNight = 0
-        if (queued !== null) this.playRiser(time, this.getBarSeconds() * 0.5)
-        this.applySky(this.getNight(state).sky, time, this.getBarSeconds(), 'soft')
-        Tone.getDraw().schedule(() => actions.setNightIndex(next), time)
+        if (queued !== null) this.playRiser(time, bar * 0.5)
+        this.bus.gain.cancelScheduledValues(time)
+        this.bus.gain.setValueAtTime(1, time)
+        this.applySky(nextNight.sky, time, bar, 'soft')
+
+        // Темп тоже перетекает: каждая ночь дышит в своём темпе
+        if (nextNight.bpm) this.transport.bpm.rampTo(nextNight.bpm, bar, time)
+
+        Tone.getDraw().schedule(() => {
+          actions.setNightIndex(next)
+          if (nextNight.bpm) actions.setBpm(nextNight.bpm)
+        }, time)
         return
       }
     }

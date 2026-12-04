@@ -42,83 +42,97 @@ function empty() {
   return { stars: [], links: [] }
 }
 
-// Пять ночей. Ночь это часть композиции: свой лад, своё небо, свои созвездия.
-// Ночи идут друг за другом, а после пятой небо снова начинается с первой.
+// Пять ночей: сет примерно на четыре минуты.
+// Пробуждение → Пульс → Подъём → Кульминация → Рассвет.
+// Все лады из одного набора нот (белые клавиши), поэтому ночи перетекают друг в друга мягко,
+// а центр тяжести смещается: от тёмного ля к светлому до в кульминации и обратно к ля.
+// Ночи идут сами одна за другой, после пятой сет гаснет и останавливается.
 function createNights() {
   return [
     {
       id: 'night-1',
       numeral: 'I',
+      title: 'пробуждение',
       mode: 'aeolian',
       root: 57,
-      bars: 8,
-      sky: { space: 0.75, echo: 0.45, light: 0.42, shimmer: 0.3 },
+      bpm: 84,
+      bars: 16,
+      sky: { space: 0.85, echo: 0.55, light: 0.34, shimmer: 0.45 },
       constellations: {
-        lyra: chain([[0, 5], [3, 4], [6, 6], [10, 5], [13, 3]]),
+        lyra: chain([[0, 5], [6, 4], [10, 6], [14, 5]]),
         cetus: empty(),
-        horologium: chain([[0, 1], [8, 2]]),
+        horologium: chain([[4, 6], [12, 6]]),
         nebula: chain([[0, 1], [8, 3]]),
-        pleiades: chain([[11, 6], [12, 7], [14, 6]])
+        pleiades: chain([[3, 7], [11, 6]])
       }
     },
     {
       id: 'night-2',
       numeral: 'II',
+      title: 'пульс',
       mode: 'dorian',
       root: 50,
-      bars: 8,
-      sky: { space: 0.55, echo: 0.35, light: 0.58, shimmer: 0.25 },
+      bpm: 92,
+      bars: 16,
+      sky: { space: 0.6, echo: 0.38, light: 0.55, shimmer: 0.3 },
       constellations: {
-        lyra: chain([[0, 3], [2, 5], [4, 4], [6, 6], [7, 5], [10, 3], [12, 4], [14, 2]], [[3, 6]]),
-        cetus: chain([[0, 1], [3, 1], [6, 3], [8, 1], [11, 2]]),
-        horologium: chain([[0, 1], [4, 6], [6, 3], [8, 1], [12, 6], [14, 3]]),
+        lyra: chain([[0, 3], [2, 5], [4, 4], [7, 6], [10, 5], [12, 3], [14, 4]], [[1, 3]]),
+        cetus: chain([[0, 1], [3, 1], [6, 3], [8, 1], [11, 2], [14, 3]]),
+        horologium: chain([[0, 1], [4, 5], [8, 1], [10, 1], [12, 5], [14, 6]]),
         nebula: chain([[0, 1], [8, 2]]),
-        pleiades: chain([[5, 7], [13, 6]])
+        pleiades: chain([[6, 7], [15, 6]])
       }
     },
     {
       id: 'night-3',
       numeral: 'III',
-      mode: 'ionian',
-      root: 48,
-      bars: 8,
-      sky: { space: 0.6, echo: 0.3, light: 0.78, shimmer: 0.2 },
+      title: 'подъём',
+      mode: 'lydian',
+      root: 53,
+      bpm: 96,
+      bars: 16,
+      sky: { space: 0.7, echo: 0.5, light: 0.7, shimmer: 0.5 },
       constellations: {
-        lyra: chain([[0, 6], [1, 5], [3, 5.5], [5, 4], [6, 5], [7, 3], [9, 4], [11, 6], [13, 7], [15, 5]].map(([s, r]) => [s, Math.round(r)]), [[3, 6]]),
-        cetus: chain([[0, 1], [2, 1], [4, 2], [6, 1], [8, 3], [10, 2], [12, 1], [14, 2]]),
-        horologium: chain([[0, 1], [2, 6], [4, 3], [6, 6], [8, 1], [10, 6], [11, 1], [12, 3], [14, 7]]),
-        nebula: chain([[0, 3], [8, 4]]),
-        pleiades: chain([[7, 6], [8, 7], [9, 6], [15, 7]], [[0, 2]])
+        lyra: chain([[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [8, 1], [9, 3], [10, 5], [11, 7], [12, 6], [13, 5], [14, 4], [15, 3]]),
+        cetus: chain([[0, 1], [4, 1], [8, 2], [12, 3]]),
+        horologium: chain([[0, 1], [2, 6], [4, 1], [6, 6], [8, 1], [10, 6], [12, 1], [13, 5], [14, 5], [15, 5]]),
+        nebula: chain([[0, 4], [8, 5]]),
+        pleiades: chain([[2, 7], [6, 7], [10, 7], [14, 7]])
       }
     },
     {
       id: 'night-4',
       numeral: 'IV',
-      mode: 'lydian',
-      root: 53,
-      bars: 4,
-      sky: { space: 0.85, echo: 0.6, light: 0.5, shimmer: 0.55 },
+      title: 'кульминация',
+      mode: 'ionian',
+      root: 48,
+      bpm: 100,
+      bars: 24,
+      sky: { space: 0.65, echo: 0.42, light: 0.95, shimmer: 0.6 },
       constellations: {
-        lyra: chain([[0, 7], [4, 6], [8, 4], [12, 5]]),
-        cetus: chain([[0, 1], [8, 3]]),
-        horologium: empty(),
-        nebula: chain([[0, 1], [4, 5], [8, 3]]),
-        pleiades: chain([[2, 6], [3, 7], [6, 6], [10, 7], [11, 6], [14, 7]])
+        lyra: chain([[0, 7], [2, 6], [3, 7], [4, 5], [6, 6], [8, 7], [10, 5], [11, 6], [12, 4], [14, 5], [15, 6]], [[0, 5], [5, 10]]),
+        cetus: chain([[0, 1], [2, 1], [3, 3], [4, 1], [6, 2], [8, 1], [10, 1], [11, 3], [12, 2], [14, 1]]),
+        horologium: chain([[0, 1], [2, 6], [4, 3], [6, 6], [7, 1], [8, 1], [10, 6], [12, 3], [13, 5], [14, 6], [15, 5]]),
+        nebula: chain([[0, 3], [4, 5], [8, 4], [12, 6]]),
+        pleiades: chain([[1, 6], [3, 7], [5, 6], [7, 7], [9, 6], [11, 7], [13, 6], [15, 7]])
       }
     },
     {
       id: 'night-5',
       numeral: 'V',
-      mode: 'phrygian',
-      root: 52,
-      bars: 8,
-      sky: { space: 0.9, echo: 0.55, light: 0.32, shimmer: 0.35 },
+      title: 'рассвет',
+      mode: 'aeolian',
+      root: 57,
+      bpm: 84,
+      bars: 18,
+      final: true,
+      sky: { space: 0.95, echo: 0.62, light: 0.26, shimmer: 0.4 },
       constellations: {
-        lyra: chain([[0, 4], [6, 3], [10, 2], [14, 1]]),
-        cetus: chain([[0, 1], [12, 1]]),
-        horologium: chain([[0, 1], [8, 1]]),
-        nebula: chain([[0, 2], [8, 1]]),
-        pleiades: chain([[7, 7], [15, 6]])
+        lyra: chain([[0, 5], [4, 4], [8, 3], [12, 1]]),
+        cetus: chain([[0, 1], [8, 1]]),
+        horologium: chain([[0, 1], [8, 2]]),
+        nebula: chain([[0, 1], [8, 1]]),
+        pleiades: chain([[6, 7], [14, 6]])
       }
     }
   ]

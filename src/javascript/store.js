@@ -31,7 +31,7 @@ function createInitialState() {
   return {
     started: false,
     playing: false,
-    bpm: 92,
+    bpm: 84,
     master: { volume: 0.8, swing: 0.15, rotation: 0.45 },
     selectedId: 'lyra',
     settings: createSettings(),

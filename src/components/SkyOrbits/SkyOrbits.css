@@ -1,0 +1,68 @@
+.SkyOrbits {
+  left: 34px;
+  top: 432px;
+  width: 300px;
+}
+
+.SkyOrbits .subheading {
+  margin-top: 2px;
+}
+
+.SkyOrbits svg {
+  margin-top: -18px;
+}
+
+.SkyOrbits .track {
+  fill: none;
+  stroke: var(--hair);
+  stroke-dasharray: 3 5;
+}
+
+.SkyOrbits .trail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.SkyOrbits .planet {
+  cursor: grab;
+  touch-action: none;
+}
+
+.SkyOrbits .planet .hit {
+  fill: transparent;
+}
+
+.SkyOrbits .planet .halo {
+  fill: var(--night);
+}
+
+.SkyOrbits .planet .body {
+  fill: var(--ink);
+  transition: r 0.15s;
+}
+
+.SkyOrbits .planet:hover .body {
+  r: 6.5;
+}
+
+.SkyOrbits .label {
+  font-family: var(--engraved);
+  font-size: var(--text-xs);
+  fill: var(--ink-mute);
+}
+
+.SkyOrbits .value {
+  font-family: var(--engraved);
+  font-size: var(--text-s);
+  fill: var(--ink);
+}
+
+.SkyOrbits .sun circle {
+  fill: var(--ink);
+}
+
+.SkyOrbits .sun line {
+  stroke: var(--ink);
+  stroke-width: 1;
+}

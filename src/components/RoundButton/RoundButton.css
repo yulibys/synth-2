@@ -1,0 +1,23 @@
+.RoundButton {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--hair);
+  font-family: var(--engraved);
+  font-size: var(--text-xs);
+  line-height: 22px;
+  text-align: center;
+  color: var(--ink-soft);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.RoundButton:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+  color: var(--ink);
+}
+
+.RoundButton.active {
+  background-color: var(--ink);
+  color: var(--night);
+  box-shadow: none;
+}

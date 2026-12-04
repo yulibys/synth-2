@@ -1,0 +1,58 @@
+.OrbitKnob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.OrbitKnob .dial {
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.OrbitKnob .orbit {
+  fill: none;
+  stroke: var(--hair);
+}
+
+.OrbitKnob .inner {
+  fill: none;
+  stroke: var(--hair-faint);
+  stroke-dasharray: 2 4;
+}
+
+.OrbitKnob .trail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.OrbitKnob .ray {
+  stroke: var(--ink-faint);
+}
+
+.OrbitKnob .sun,
+.OrbitKnob .planet {
+  fill: var(--ink);
+}
+
+.OrbitKnob .halo {
+  fill: var(--night);
+}
+
+.OrbitKnob .dial:hover .planet {
+  r: 5.4;
+}
+
+.OrbitKnob .label {
+  margin-top: 4px;
+  font-family: var(--engraved);
+  font-size: var(--text-xs);
+  color: var(--ink-mute);
+}
+
+.OrbitKnob .value {
+  font-family: var(--engraved);
+  font-size: var(--text-s);
+  color: var(--ink);
+}

@@ -1,0 +1,121 @@
+.Nights {
+  right: 52px;
+  top: 556px;
+  width: 286px;
+}
+
+
+.Nights .subheading {
+  margin-top: 2px;
+}
+
+.Nights svg {
+  margin-top: 12px;
+  margin-left: -7px;
+}
+
+.Nights .orbit {
+  fill: none;
+  stroke: var(--hair);
+}
+
+.Nights .inner {
+  fill: none;
+  stroke: var(--hair-faint);
+  stroke-dasharray: 3 5;
+}
+
+.Nights .progress {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.Nights .sun circle {
+  fill: var(--ink);
+}
+
+.Nights .sun line {
+  stroke: var(--ink);
+}
+
+.Nights .night {
+  cursor: pointer;
+}
+
+.Nights .night .hit {
+  fill: transparent;
+}
+
+.Nights .night .halo {
+  fill: var(--night);
+}
+
+.Nights .moon .lit {
+  fill: var(--ink);
+  opacity: 0.8;
+}
+
+.Nights .moon .shadow {
+  fill: var(--night);
+}
+
+.Nights .moon .edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.6;
+}
+
+.Nights .night.current .moon .lit {
+  opacity: 1;
+}
+
+.Nights .night .ring {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.Nights .night.queued .ring {
+  stroke-dasharray: 3 3;
+  animation: Nights-spin 4s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.Nights .night .ray {
+  stroke: var(--ink-faint);
+}
+
+.Nights .numeral {
+  font-family: var(--engraved);
+  font-size: var(--text-s);
+  fill: var(--ink-mute);
+  text-anchor: middle;
+  transition: fill 0.2s;
+}
+
+.Nights .night:hover .numeral,
+.Nights .night.current .numeral {
+  fill: var(--ink);
+}
+
+.Nights .night.current .numeral {
+  font-weight: 500;
+}
+
+@keyframes Nights-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.Nights .mode {
+  font-family: var(--engraved);
+  font-size: var(--text-xs);
+  fill: var(--ink-mute);
+  text-anchor: middle;
+}
+
+.Nights .night.current .mode {
+  fill: var(--ink-soft);
+}

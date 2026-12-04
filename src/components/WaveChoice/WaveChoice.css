@@ -1,0 +1,33 @@
+.WaveChoice {
+  display: flex;
+  justify-content: space-between;
+}
+
+.WaveChoice path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  opacity: 0.38;
+  transition: opacity 0.2s;
+}
+
+.WaveChoice .mark {
+  fill: none;
+  stroke: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.WaveChoice .wave:hover path {
+  opacity: 0.8;
+}
+
+.WaveChoice .wave.active path {
+  opacity: 1;
+  stroke-width: 1.7;
+}
+
+.WaveChoice .wave.active .mark {
+  opacity: 0.85;
+}

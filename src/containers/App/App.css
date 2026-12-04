@@ -1,0 +1,17 @@
+.App {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+  user-select: none;
+}
+
+.App .stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 900px;
+  transform-origin: center;
+  color: var(--ink);
+}

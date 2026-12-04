@@ -1,0 +1,17 @@
+:root {
+  --night: #040509;
+  --ink: #eceffa;
+  --ink-soft: rgba(236, 239, 250, 0.72);
+  --ink-mute: rgba(236, 239, 250, 0.48);
+  --ink-faint: rgba(236, 239, 250, 0.24);
+  --hair: rgba(236, 239, 250, 0.3);
+  --hair-faint: rgba(236, 239, 250, 0.14);
+  --clearing: rgba(4, 5, 9, 0.86);
+  /* шкала шрифта: четыре размера на весь интерфейс */
+  --text-l: 28px;
+  --text-m: 18px;
+  --text-s: 15px;
+  --text-xs: 12px;
+  --engraved: 'Onest', 'PT Root UI', Helvetica, Arial, sans-serif;
+}
+

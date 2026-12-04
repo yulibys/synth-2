@@ -1,0 +1,18 @@
+.Title {
+  left: 50%;
+  top: 30px;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.Title h1 {
+  font-family: var(--engraved);
+  font-size: var(--text-l);
+  font-weight: 500;
+}
+
+.Title .subheading {
+  margin-top: 6px;
+  font-size: var(--text-xs);
+}

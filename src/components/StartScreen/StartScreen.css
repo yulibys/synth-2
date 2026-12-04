@@ -1,0 +1,56 @@
+.StartScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(closest-side, rgba(4, 5, 9, 0.9), rgba(4, 5, 9, 0.55));
+  transition: opacity 1.2s ease, visibility 1.2s;
+}
+
+.StartScreen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.StartScreen h1 {
+  font-family: var(--engraved);
+  font-size: calc(var(--text-l) * 2);
+  font-weight: 500;
+}
+
+.StartScreen .subheading {
+  margin-top: 12px;
+  font-size: var(--text-m);
+}
+
+.StartScreen .enter {
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--engraved);
+  font-size: var(--text-s);
+  color: var(--ink-soft);
+}
+
+.StartScreen .enter .outer {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.StartScreen .enter .disc {
+  fill: var(--ink);
+  transition: r 0.3s;
+}
+
+.StartScreen .enter:hover .disc {
+  r: 34;
+}
+
+.StartScreen .enter .glyph {
+  fill: var(--night);
+}

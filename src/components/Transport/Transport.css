@@ -1,0 +1,57 @@
+.Transport {
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.Transport .action {
+  font-family: var(--engraved);
+  font-size: var(--text-s);
+  color: var(--ink-soft);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.Transport .action:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.Transport .play .outer {
+  fill: var(--night);
+  stroke: var(--ink);
+}
+
+.Transport .play .disc {
+  fill: var(--ink);
+  transition: r 0.2s;
+}
+
+.Transport .play:hover .disc {
+  r: 24;
+}
+
+.Transport .play .glyph {
+  fill: var(--night);
+}
+
+.Transport .tempo {
+  min-width: 80px;
+  font-family: var(--engraved);
+  font-size: var(--text-l);
+  line-height: 1;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.Transport .tempo small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--ink-mute);
+}

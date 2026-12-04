@@ -1,0 +1,11 @@
+.MasterDials {
+  left: 52px;
+  top: 694px;
+  width: 290px;
+}
+
+.MasterDials .dials {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}

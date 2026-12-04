@@ -1,0 +1,50 @@
+.ConstellationCard {
+  right: 52px;
+  top: 92px;
+  width: 286px;
+}
+
+.ConstellationCard .title {
+  position: relative;
+  text-align: center;
+}
+
+.ConstellationCard h2 {
+  display: inline-block;
+  font-family: var(--engraved);
+  font-weight: 500;
+  font-size: var(--text-m);
+  line-height: 1;
+}
+
+.ConstellationCard .buttons {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.ConstellationCard .subheading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ConstellationCard .caption {
+  margin: 20px 0 8px;
+  text-align: center;
+  font-family: var(--engraved);
+  font-size: var(--text-xs);
+  color: var(--ink-mute);
+}
+
+.ConstellationCard .dials {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 6px;
+}

@@ -1,0 +1,38 @@
+.EnvelopeChart .ground {
+  stroke: var(--hair-faint);
+}
+
+.EnvelopeChart .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.EnvelopeChart .star {
+  fill: var(--ink);
+}
+
+.EnvelopeChart .point {
+  cursor: grab;
+  touch-action: none;
+}
+
+.EnvelopeChart .point .hit {
+  fill: transparent;
+}
+
+.EnvelopeChart .point .halo {
+  fill: var(--night);
+}
+
+.EnvelopeChart .point:hover .star {
+  r: 5.5;
+}
+
+.EnvelopeChart .letter {
+  font-family: var(--engraved);
+  font-size: var(--text-xs);
+  fill: var(--ink-mute);
+  text-anchor: middle;
+}

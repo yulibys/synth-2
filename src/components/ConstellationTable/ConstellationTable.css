@@ -1,0 +1,105 @@
+.ConstellationTable {
+  left: 52px;
+  top: 104px;
+  width: 290px;
+}
+
+.ConstellationTable .subheading {
+  margin-top: 4px;
+}
+
+.ConstellationTable .rule {
+  height: 4px;
+  margin: 14px 0 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair-faint);
+}
+
+.ConstellationTable .row {
+  display: grid;
+  grid-template-columns: 48px 1fr 40px 46px 52px;
+  align-items: center;
+  height: 46px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+
+.ConstellationTable .row + .row {
+  border-top: 1px solid var(--hair-faint);
+}
+
+.ConstellationTable .row.head {
+  height: 30px;
+  font-family: var(--engraved);
+  font-size: var(--text-xs);
+  color: var(--ink-mute);
+  cursor: default;
+}
+
+.ConstellationTable .row.active::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 10px var(--ink);
+}
+
+.ConstellationTable .row.active .name {
+  color: var(--ink);
+}
+
+.ConstellationTable .row.muted .name,
+.ConstellationTable .row.muted .LineSign {
+  opacity: 0.35;
+}
+
+.ConstellationTable .name {
+  font-family: var(--engraved);
+  font-size: var(--text-s);
+  color: var(--ink-soft);
+  line-height: 1.05;
+  transition: color 0.2s;
+}
+
+.ConstellationTable .row:hover .name {
+  color: var(--ink);
+}
+
+.ConstellationTable .name small {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--ink-mute);
+}
+
+.ConstellationTable .number,
+.ConstellationTable .volume {
+  font-family: var(--engraved);
+  font-size: var(--text-s);
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.ConstellationTable .head .number,
+.ConstellationTable .head .buttons {
+  font-size: var(--text-xs);
+  color: var(--ink-mute);
+}
+
+.ConstellationTable .volume {
+  cursor: ns-resize;
+  touch-action: none;
+  color: var(--ink);
+}
+
+.ConstellationTable .buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  white-space: pre;
+}

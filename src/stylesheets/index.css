@@ -1,0 +1,5 @@
+body.index {
+  background-color: var(--night);
+  color: var(--ink);
+  overflow: hidden;
+}

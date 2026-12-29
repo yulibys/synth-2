@@ -45,8 +45,11 @@ export default class AudioEngine {
     if (this.ready) return
 
     await Tone.start()
+    this.nightIndex = this.store.getState().nightIndex
 
     this.limiter = new Tone.Limiter(-1).toDestination()
+    this.outputMeter = new Tone.Meter({normalRange:true,smoothing:.64})
+    this.limiter.connect(this.outputMeter)
     this.makeup = new Tone.Gain(2.2).connect(this.limiter)
     this.masterVolume = new Tone.Volume(0).connect(this.makeup)
     this.reverb = new Tone.Reverb({ decay: 7, preDelay: 0.03, wet: 0.5 }).connect(this.masterVolume)
@@ -217,6 +220,7 @@ export default class AudioEngine {
     if (this.step > 0) {
       this.barInNight += 1
       const queued = state.queuedNightIndex
+      if (night.loop && queued === null) this.barInNight %= night.bars
       const finished = this.barInNight >= night.bars
 
       // Последняя ночь гаснет за шесть тактов до конца, и сет останавливается сам
@@ -234,7 +238,7 @@ export default class AudioEngine {
       }
 
       // Предупреждаем переход: за такт до смены ночи поднимается шум
-      if (queued === null && !night.final && this.barInNight === night.bars - 1) {
+      if (queued === null && !night.loop && !night.final && this.barInNight === night.bars - 1) {
         this.playRiser(time, bar)
       }
 

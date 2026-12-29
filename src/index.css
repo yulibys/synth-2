@@ -7,7 +7,6 @@
 
 @import 'containers/App/App.css';
 
-@import 'components/Sky/Sky.css';
 @import 'components/Title/Title.css';
 @import 'components/LineSign/LineSign.css';
 @import 'components/RoundButton/RoundButton.css';
@@ -21,3 +20,4 @@
 @import 'components/Nights/Nights.css';
 @import 'components/Transport/Transport.css';
 @import 'components/StartScreen/StartScreen.css';
+@import 'components/Sky/Sky.css';

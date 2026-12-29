@@ -58,13 +58,8 @@ function createNights() {
       bpm: 84,
       bars: 16,
       sky: { space: 0.85, echo: 0.55, light: 0.34, shimmer: 0.45 },
-      constellations: {
-        lyra: chain([[0, 5], [6, 4], [10, 6], [14, 5]]),
-        cetus: empty(),
-        horologium: chain([[4, 6], [12, 6]]),
-        nebula: chain([[0, 1], [8, 3]]),
-        pleiades: chain([[3, 7], [11, 6]])
-      }
+      loop: true,
+      constellations: Object.fromEntries(constellationTypes.map(({id})=>[id,empty()]))
     },
     {
       id: 'night-2',

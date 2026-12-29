@@ -87,11 +87,11 @@ function findStar(id, step, ring) {
 }
 
 // Звёзды и связи. Звезда звучит, только когда её соединили хотя бы с одной другой
-function addStar(id, step, ring) {
+function addStar(id, step, ring, position) {
   const existing = findStar(id, step, ring)
   if (existing) return existing
 
-  const star = { id: createId('star'), step, ring }
+  const star = { id: createId('star'), step, ring, position }
   updateConstellation(id, (constellation) => ({
     ...constellation,
     stars: [...constellation.stars, star]
@@ -129,8 +129,8 @@ function toggleLink(id, a, b) {
 }
 
 // Тянем нить от звезды в пустое место: там появляется новая звезда и сразу связывается
-function extendTo(id, fromStarId, step, ring) {
-  const star = addStar(id, step, ring)
+function extendTo(id, fromStarId, step, ring, position) {
+  const star = addStar(id, step, ring, position)
   if (star.id !== fromStarId && !hasLink(getConstellation(id).links, fromStarId, star.id)) {
     toggleLink(id, fromStarId, star.id)
   }

@@ -1,0 +1,102 @@
+.settings {
+  --line: #ffffff29;
+  --pad: clamp(18px, 2vw, 32px);
+  --ink: white;
+  --night: #111;
+  --ink-mute: #aaa;
+  color-scheme: dark;
+  width: min(990px, 88vw);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #fafafa;
+  background: rgba(15,15,15,.88);
+  backdrop-filter: blur(22px);
+  border: 1px solid #ffffff45;
+  border-radius: 24px;
+  box-shadow: inset 0 1px 1px #ffffff18, 0 20px 70px #0008;
+  font: 400 14px/1.3 Onest, sans-serif;
+  font-variant-numeric: tabular-nums;
+  scrollbar-width: thin;
+}
+.settings::backdrop { background: #0004 }
+.settings header,.settings footer,.settings nav,.settings .modes {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.settings header,.settings footer {
+  padding: 14px var(--pad);
+  color:#bdbdbd;
+}
+.settings h1,.settings h2 { color:white; letter-spacing:-.04em }
+.settings h1 { font-size:30px; margin-right:auto }
+.settings h2 { font-size:21px; margin-bottom:16px }
+.settings button { display:grid; place-items:center; min-height:36px; border-radius:99px }
+.settings button:focus-visible,.settings input:focus-visible { outline:1px solid white; outline-offset:2px }
+.settings header button { width:36px; border:1px solid var(--line); color:white }
+.settings header button:last-child { margin-left:12px }
+.settings nav { gap:0; border-block:1px solid var(--line); padding:0 var(--pad) }
+.settings nav button {
+  position:relative;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex:1;
+  height:58px;
+  font-size:16px;
+  color:#aaa;
+  border-radius:0;
+}
+.settings kbd { font:12px Onest; color:#aaa; border:1px solid var(--line); border-radius:6px; width:24px; line-height:22px }
+.settings nav button[aria-pressed=true] { color:white; box-shadow:inset 0 -1px white }
+.settings nav button[aria-pressed=true] kbd,.settings .modes button[aria-pressed=true] { background:white;color:#080808 }
+.settingsGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.settingsGrid section { padding:18px var(--pad); min-width:0 }
+.settingsGrid section+section { border-left:1px solid var(--line) }
+.settings .modes { gap:6px; margin-bottom:22px }
+.settings .modes button { flex:1; border:1px solid var(--line); color:#ccc }
+.settings .settingRange { display:grid; grid-template-columns:1fr auto; align-items:center; padding-top:2px }
+.settings .settingRange span+span { color:#aaa; font-size:12px }
+.settings input {
+  grid-column:1/-1;
+  appearance:none;
+  width:100%;
+  margin:0;
+  height:21px;
+  cursor:pointer;
+  background:linear-gradient(to right,#fff var(--level),#ffffff36 var(--level)) center / 100% 1px no-repeat;
+}
+.settings input::-webkit-slider-thumb { appearance:none; width:10px; height:10px; background:white; border-radius:50%; box-shadow:0 0 9px #fff5 }
+.settings input::-moz-range-thumb { width:10px;height:10px;background:white;border:none;border-radius:50% }
+.settings .EnvelopeChart { width:100%;height:auto;margin:6px 0 22px }
+.settings .envelopeLevels { display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:8px 18px }
+.settings p { color:#aaa; margin-top:12px }
+.settings footer { border-top:1px solid var(--line); flex-wrap:wrap; gap:8px 20px; font-size:13px }
+.settings footer button:first-of-type { margin-left:auto }
+.settings select { font:inherit; color:white; background:#151515; border:1px solid var(--line); padding:8px 12px; border-radius:20px }
+.settings button:hover { color:white; background:#ffffff10 }
+@media(max-width:850px) {
+  .settings { width:95vw; max-height:94dvh }
+  .settingsGrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .settingsGrid section:last-child { grid-column:1/-1; display:grid;grid-template-columns:1fr 1fr; gap:0 20px; border-left:none;border-top:1px solid var(--line) }
+  .settingsGrid section:last-child h2 {grid-column:1/-1}
+  .settings footer button:first-of-type {margin:0}
+}
+@media(max-width:570px) {
+  .settings header {position:sticky;top:0;z-index:2;background:#111;padding-block:12px}
+  .settings h1 {font-size:23px}
+  .settings kbd {display:none}
+  .settings nav {padding:0 6px}
+  .settings nav button {font-size:13px;height:44px}
+  .settingsGrid {display:block}
+  .settingsGrid section+section {border-left:0;border-top:1px solid var(--line)}
+  .settings footer {gap:6px 14px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .settings[open] {animation:settings-in .22s ease-out}
+  @keyframes settings-in {from {opacity:0;transform:translateY(6px)}}
+}

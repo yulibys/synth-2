@@ -4,7 +4,7 @@ import * as Tone from 'tone'
 // пульс с глайдом, тёплый квадратный бас, щелчки, гудящий дрон и стеклянные колокольчики.
 // У каждого голоса своя цепочка: голос → фильтр → канал (громкость, заглушить, соло) → общая шина.
 
-const BASE_VOLUME = { lyra: -16, cetus: -12, horologium: -6, nebula: -20, pleiades: -15 }
+const BASE_VOLUME = { lyra: -16, cetus: -18, horologium: -15, nebula: -24, pleiades: -16 }
 
 function cutoffToFrequency(cutoff) {
   return 60 * Math.pow(2, cutoff * 8.3)
@@ -31,22 +31,39 @@ function createVoices(output) {
   // Лира: стилофон. Монофонический пульс с глайдом и вибрато
   {
     const { channel, filter } = createChannel('lyra', output)
-    const vibrato = new Tone.Vibrato({ frequency: 5.6, depth: 0.06 }).connect(filter)
+    const vibrato = new Tone.Vibrato({ frequency: 3.2, depth: 0.018 }).connect(filter)
     const synth = new Tone.MonoSynth({
       oscillator: { type: 'square' },
       filter: { type: 'lowpass', Q: 1, rolloff: -12 },
-      filterEnvelope: { attack: 0.002, decay: 0.2, sustain: 0.8, release: 0.1, baseFrequency: 1800, octaves: 2 }
+      filterEnvelope: { attack: 0.008, decay: 0.21, sustain: 0.18, release: 0.48, baseFrequency: 950, octaves: 1.15 }
     }).connect(vibrato)
-    voices.lyra = { channel, filter, synth, mono: true }
+    // Тихий обертон проходит через тот же фильтр, solo и регулятор уровня.
+    const halo = new Tone.PolySynth(Tone.Synth, {
+      oscillator: { type: 'sine' },
+      envelope: { attack: 0.014, decay: 0.68, sustain: 0.12, release: 1.65 },
+      volume: -11
+    }).connect(filter)
+    const lead = {
+      set(options) { synth.set(options) },
+      triggerAttackRelease(note, duration, time, velocity) {
+        synth.triggerAttackRelease(note, duration, time, velocity)
+        halo.triggerAttackRelease(note.toFrequency() * 2.003, duration, time, velocity)
+      },
+      triggerRelease() {
+        synth.triggerRelease()
+        halo.releaseAll()
+      }
+    }
+    voices.lyra = { channel, filter, synth: lead, mono: true }
   }
 
   // Кит: тёплый квадратный бас
   {
     const { channel, filter } = createChannel('cetus', output)
     const synth = new Tone.MonoSynth({
-      oscillator: { type: 'fatsquare', count: 2, spread: 14 },
+      oscillator: { type: 'fatsquare', count: 2, spread: 5 },
       filter: { type: 'lowpass', Q: 2, rolloff: -24 },
-      filterEnvelope: { attack: 0.01, decay: 0.35, sustain: 0.3, release: 0.3, baseFrequency: 120, octaves: 3.4 }
+      filterEnvelope: { attack: 0.01, decay: 0.35, sustain: 0.3, release: 0.3, baseFrequency: 120, octaves: 2.1 }
     }).connect(filter)
     voices.cetus = { channel, filter, synth, mono: true, fat: true }
   }
@@ -56,7 +73,7 @@ function createVoices(output) {
     const { channel, filter } = createChannel('horologium', output)
     const kick = new Tone.MembraneSynth({
       pitchDecay: 0.04,
-      octaves: 5,
+      octaves: 2.4,
       envelope: { attack: 0.001, decay: 0.38, sustain: 0, release: 0.1 },
       volume: -2
     }).connect(filter)
@@ -87,7 +104,7 @@ function createVoices(output) {
     const chorus = new Tone.Chorus({ frequency: 0.5, delayTime: 3.5, depth: 0.6, wet: 0.5 }).connect(filter).start()
     const synth = new Tone.PolySynth(Tone.Synth, {
       maxPolyphony: 8,
-      oscillator: { type: 'fatsawtooth', count: 3, spread: 18 }
+      oscillator: { type: 'fatsawtooth', count: 3, spread: 7 }
     }).connect(chorus)
     voices.nebula = { channel, filter, synth, fat: true }
   }
@@ -97,10 +114,10 @@ function createVoices(output) {
     const { channel, filter } = createChannel('pleiades', output)
     const synth = new Tone.PolySynth(Tone.FMSynth, {
       maxPolyphony: 10,
-      harmonicity: 3.01,
-      modulationIndex: 9,
+      harmonicity: 2.003,
+      modulationIndex: 0.65,
       modulation: { type: 'sine' },
-      modulationEnvelope: { attack: 0.002, decay: 0.3, sustain: 0, release: 0.4 }
+      modulationEnvelope: { attack: 0.006, decay: 0.17, sustain: 0, release: 0.24 }
     }).connect(filter)
     voices.pleiades = { channel, filter, synth }
   }
@@ -127,6 +144,12 @@ function applySettings(id, voice, settings, time = Tone.now()) {
 
   const type = voice.fat ? `fat${wave}` : wave
   const options = { oscillator: { type }, envelope: mapEnvelope(envelope) }
+
+  if (id === 'pleiades') {
+    options.envelope.attack += 0.006
+    options.envelope.decay *= 1.35
+    options.envelope.release *= 1.45
+  }
 
   if (voice.mono) {
     voice.synth.set({ ...options, portamento: glide * glide * 0.35 })
